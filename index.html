@@ -21,6 +21,7 @@ header h1{font-size:24px;margin:6px 0 6px;line-height:1.35}
 .chips button{font:inherit;font-size:13.5px;padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer;min-height:42px}
 .chips button.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chips button small{font-size:12px;opacity:.75;margin-inline-start:4px}
+.qcard{min-height:100vh}
 .card{border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 14px;background:#fff}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .bar{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin:0 0 14px}
@@ -171,7 +172,7 @@ const DATA = {"chapters":[{"id":"ch1","name":"الفصل الأول","short":"ا
     var pct = Math.round(((state.idx+1)/list.length)*100);
     var h = '';
 
-    h += '<div class="card">';
+    h += '<div class="card qcard">';
     h += '<div class="top"><span>سؤال '+pos+'</span><span>'+c.right+' صح · '+c.wrong+' غلط</span></div>';
     h += '<div class="bar"><span style="width:'+pct+'%"></span></div>';
     h += '<div class="meta"><span><b>'+esc(ch.name)+'</b> · '+esc(ch.sub)+'</span><span>سؤال <b>'+q.n+'</b></span>';
@@ -230,7 +231,7 @@ const DATA = {"chapters":[{"id":"ch1","name":"الفصل الأول","short":"ا
   function renderScore(){
     var c = counts(state.filter);
     var pct = c.gradable ? Math.round((c.right/c.gradable)*100) : 0;
-    var h = '<div class="card">';
+    var h = '<div class="card qcard">';
     h += '<p class="p" style="margin-bottom:6px">نتيجتك في '+esc(state.filter===ALL?'كل الفصول':chOf(state.filter).name)+'</p>';
     h += '<div class="score"><span class="num">'+c.right+'</span><span class="of">من '+c.gradable+'</span></div>';
     h += '<div class="bar"><span style="width:'+pct+'%"></span></div>';
